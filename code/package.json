@@ -1,0 +1,26 @@
+{
+  "name": "dlms-sample-docdb-app",
+  "version": "1.0.0",
+  "description": "Team Outing Planner — DLMS DocumentDB sample application",
+  "private": true,
+  "scripts": {
+    "build":        "npm run build:server && npm run build:client",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:client": "cd src/client && npm install && npm run build",
+    "server":       "nodemon --exec ts-node src/server/server.ts",
+    "server-basic-auth": "BASIC_AUTH_ENABLED=true nodemon --exec ts-node src/server/server.ts",
+    "client":       "cd src/client && npm start",
+    "dev":          "concurrently \"npm run server\" \"npm run client\""
+  },
+  "dependencies": {
+    "dlms-server-docdb": "file:dlms-server-docdb-1.0.0.tgz",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.2",
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.1.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}
